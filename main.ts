@@ -34,15 +34,14 @@ const T1_DD_LOW = 0.18;
 const T1_DD_HIGH = 0.45;
 const T1_MAX_PEAK_AGE = 1_500;
 const T1_MIN_SLOT_BUY = 0.20;
-const T1_MID_STAKE = 550_000_000n;   // 0.55 SOL for 45-56 SOL curves
-const T1_PRIME_STAKE = 900_000_000n; // 0.90 SOL for 56-76 SOL prime curves
-const T1_TP_BASE = 0.26;
-const T1_SL_BASE = 0.30;
-const T1_TRAIL_ARM = 0.17;
-const T1_TRAIL_DROP_STD = 0.095;
-const T1_TRAIL_TIGHT_GAIN = 0.28;
-const T1_TRAIL_DROP_TIGHT = 0.075;
-const T1_MAX_HOLD = 350;
+const T1_STAKE = 620_000_000n;       // 0.62 SOL low-impact uniform risk cap
+const T1_TP_BASE = 0.24;
+const T1_SL_BASE = 0.25;
+const T1_TRAIL_ARM = 0.16;
+const T1_TRAIL_DROP_STD = 0.085;
+const T1_TRAIL_TIGHT_GAIN = 0.25;
+const T1_TRAIL_DROP_TIGHT = 0.065;
+const T1_MAX_HOLD = 320;
 const T1_GRAD_RQ = 66;
 const T1_GRAD_FLOOR = 0.15;
 
@@ -317,7 +316,6 @@ await runBot({
       const peakAge = slot - cs.peakSlot;
       const bBuy = slotBuy.get(mint) ?? 0;
       const bSell = slotSell.get(mint) ?? 0;
-      const flowOk = cs.emaBuySol >= cs.emaSellSol * 0.9 || bBuy >= 0.30;
 
       if (
         rqSol >= T1_MIN_RQ &&
@@ -327,12 +325,10 @@ await runBot({
         dd <= T1_DD_HIGH &&
         peakAge <= T1_MAX_PEAK_AGE &&
         bBuy >= T1_MIN_SLOT_BUY &&
-        bSell === 0 &&
-        flowOk
+        bSell === 0
       ) {
         const cap = boundedBuyLimit(state, mint);
-        const targetStake = rqSol >= T1_PRIME_RQ ? T1_PRIME_STAKE : T1_MID_STAKE;
-        let spend = targetStake;
+        let spend = T1_STAKE;
         if (spend > cap) spend = cap;
         const maxSpend = availCash > txFee * 6n ? availCash - txFee * 6n : 0n;
         if (spend > maxSpend) spend = maxSpend;
