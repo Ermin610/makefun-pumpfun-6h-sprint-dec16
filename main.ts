@@ -25,23 +25,22 @@ import {
 
 const CURVE_FEE_BPS = 125n;
 
-// Tier 1: Depth-Tiered Deep-Pool Pullback Engine
+// Tier 1: Deep-Pool Contender Pullback + Two-Stage Trailing Profit Lock
 const T1_MIN_RQ = 45;
-const T1_PRIME_RQ = 56;
 const T1_MAX_RQ = 76;
 const T1_MIN_BUYERS = 20;
 const T1_DD_LOW = 0.18;
 const T1_DD_HIGH = 0.45;
 const T1_MAX_PEAK_AGE = 1_500;
 const T1_MIN_SLOT_BUY = 0.20;
-const T1_STAKE = 620_000_000n;       // 0.62 SOL low-impact uniform risk cap
-const T1_TP_BASE = 0.24;
-const T1_SL_BASE = 0.25;
-const T1_TRAIL_ARM = 0.16;
-const T1_TRAIL_DROP_STD = 0.085;
-const T1_TRAIL_TIGHT_GAIN = 0.25;
-const T1_TRAIL_DROP_TIGHT = 0.065;
-const T1_MAX_HOLD = 320;
+const T1_STAKE = 720_000_000n;       // 0.72 SOL disciplined low-impact risk cap
+const T1_TP_BASE = 0.27;
+const T1_SL_BASE = 0.30;
+const T1_TRAIL_ARM = 0.19;
+const T1_TRAIL_DROP_STD = 0.10;
+const T1_TRAIL_TIGHT_GAIN = 0.30;
+const T1_TRAIL_DROP_TIGHT = 0.08;
+const T1_MAX_HOLD = 350;
 const T1_GRAD_RQ = 66;
 const T1_GRAD_FLOOR = 0.15;
 
